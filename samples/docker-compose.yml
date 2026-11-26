@@ -1,0 +1,68 @@
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+
+  api:
+    image: ghcr.io/acme/orders-api:latest
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://orders@postgres:5432/orders
+      JWT_SECRET: super-secret-signing-token-9912
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - backend
+    volumes:
+      - app_cache:/var/cache/api
+
+  worker:
+    image: ghcr.io/acme/orders-worker:2.4.1
+    privileged: true
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - backend
+    volumes:
+      - app_cache:/var/cache/worker
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - backend
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    networks:
+      - backend
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  pg_data:
+  app_cache:

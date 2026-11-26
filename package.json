@@ -1,0 +1,332 @@
+{
+  "name": "zovo-docker-compose-viewer",
+  "displayName": "Docker Compose Graph Viewer",
+  "description": "Open Docker Compose YAML files in VS Code: offline service dependency graph, network and volume matrix, port collision and security checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/docker-compose-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/docker-compose-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/docker-compose-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "docker",
+    "docker-compose",
+    "compose",
+    "yaml",
+    "containers",
+    "devops",
+    "graph",
+    "security"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-compose.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-compose.viewer",
+        "displayName": "Docker Compose Graph Viewer",
+        "selector": [
+          {
+            "filenamePattern": "docker-compose.yml"
+          },
+          {
+            "filenamePattern": "docker-compose.yaml"
+          },
+          {
+            "filenamePattern": "compose.yml"
+          },
+          {
+            "filenamePattern": "compose.yaml"
+          },
+          {
+            "filenamePattern": "docker-compose.*.yml"
+          },
+          {
+            "filenamePattern": "docker-compose.*.yaml"
+          },
+          {
+            "filenamePattern": "compose.*.yml"
+          },
+          {
+            "filenamePattern": "compose.*.yaml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoCompose.openWith",
+        "title": "Open in Docker Compose Graph Viewer",
+        "category": "Docker Compose Graph Viewer",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "zovoCompose.openSample",
+        "title": "Open the Sample Docker Compose File",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.openWalkthrough",
+        "title": "Get Started",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.auditCompose",
+        "title": "Audit Docker Compose security and ports (Pro, 1 free try)",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.diffCompose",
+        "title": "Compare two Docker Compose files (Pro, 1 free try)",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.exportArchitecture",
+        "title": "Export Compose diagram and service inventory (Pro, 1 free try)",
+        "category": "Docker Compose Graph Viewer"
+      },
+      {
+        "command": "zovoCompose.zovoPro.auditCompose",
+        "title": "Zovo Pro: Audit Docker Compose security and ports"
+      },
+      {
+        "command": "zovoCompose.zovoPro.diffCompose",
+        "title": "Zovo Pro: Compare two Docker Compose files"
+      },
+      {
+        "command": "zovoCompose.zovoPro.exportArchitecture",
+        "title": "Zovo Pro: Export Compose diagram and service inventory"
+      },
+      {
+        "command": "zovoCompose.zovoTitle.auditCompose",
+        "title": "Zovo Pro: Audit Docker Compose security and ports"
+      },
+      {
+        "command": "zovoCompose.zovoTitle.diffCompose",
+        "title": "Zovo Pro: Compare two Docker Compose files"
+      },
+      {
+        "command": "zovoCompose.zovoTitle.exportArchitecture",
+        "title": "Zovo Pro: Export Compose diagram and service inventory"
+      },
+      {
+        "command": "zovoCompose.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCompose.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCompose.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCompose.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCompose.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCompose.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCompose.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoCompose.zovoTitle.auditCompose",
+          "when": "activeCustomEditorId == 'zovo-compose.viewer' && config.zovoCompose.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCompose.zovoTitle.diffCompose",
+          "when": "activeCustomEditorId == 'zovo-compose.viewer' && config.zovoCompose.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCompose.zovoTitle.exportArchitecture",
+          "when": "activeCustomEditorId == 'zovo-compose.viewer' && config.zovoCompose.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoCompose.openWith",
+          "when": "resourceFilename =~ /\\.(ya?ml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoCompose.zovoPro.auditCompose",
+          "when": "resourceFilename =~ /\\.(ya?ml)$/i && !explorerResourceIsFolder && config.zovoCompose.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCompose.zovoPro.diffCompose",
+          "when": "resourceFilename =~ /\\.(ya?ml)$/i && !explorerResourceIsFolder && config.zovoCompose.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCompose.zovoPro.exportArchitecture",
+          "when": "resourceFilename =~ /\\.(ya?ml)$/i && !explorerResourceIsFolder && config.zovoCompose.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoCompose.auditCompose",
+          "when": "config.zovoCompose.showProTools"
+        },
+        {
+          "command": "zovoCompose.diffCompose",
+          "when": "config.zovoCompose.showProTools"
+        },
+        {
+          "command": "zovoCompose.exportArchitecture",
+          "when": "config.zovoCompose.showProTools"
+        },
+        {
+          "command": "zovoCompose.zovoPro.auditCompose",
+          "when": "false"
+        },
+        {
+          "command": "zovoCompose.zovoPro.diffCompose",
+          "when": "false"
+        },
+        {
+          "command": "zovoCompose.zovoPro.exportArchitecture",
+          "when": "false"
+        },
+        {
+          "command": "zovoCompose.zovoTitle.auditCompose",
+          "when": "false"
+        },
+        {
+          "command": "zovoCompose.zovoTitle.diffCompose",
+          "when": "false"
+        },
+        {
+          "command": "zovoCompose.zovoTitle.exportArchitecture",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Docker Compose Graph Viewer",
+      "properties": {
+        "zovoCompose.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in the Docker Compose Graph Viewer."
+        },
+        "zovoCompose.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Services shown on one page of the Compose table."
+        },
+        "zovoCompose.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, Compose diff and architecture export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoCompose.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Compose files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoCompose.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.composeview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoCompose.start",
+        "title": "Get started with the Docker Compose Graph Viewer",
+        "description": "Inspect Docker Compose YAML files in VS Code: offline service dependency graph, network and volume matrix, port collision and security checks.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Docker Compose file",
+            "description": "Click any docker-compose.yml, compose.yml or docker-compose.*.yml file in the Explorer, or run Open in Docker Compose Graph Viewer on any open YAML file.\n[Open the sample Docker Compose file](command:zovoCompose.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A multi-service Docker Compose stack open in the viewer showing service dependencies, network and volume matrix, port collisions and security checks."
+            },
+            "completionEvents": [
+              "onCommand:zovoCompose.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
